@@ -1,4 +1,3 @@
-
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
@@ -24,9 +23,9 @@ def plot_correlation_heatmap(correlation_matrix, output_path):
 
     sns.heatmap(
        correlation_matrix,
-       annot=True,
-       fmt=".2f",
-       cmap="coolwarm",
+       annot=True,                  #annotate each cell with the numeric value
+       fmt=".2f",                   #format for the annotations
+       cmap="coolwarm",             #color map
        vmin=-1,
        vmax=1,
        center=0
