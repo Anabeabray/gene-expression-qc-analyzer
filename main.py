@@ -1,13 +1,20 @@
 import os
+import argparse
 
-from src.data_loader import data
+from src.data_loader import load_counts, explore_counts
 from src.filtering import filter_low_expression
 from src.normalization import calculate_cpm, log2_transform
 from src.filtering_summary import summarize_filtering, save_filtering_summary
 from src.visualization import plot_filtering_summary
 
 
-def main():
+def main(input_file):
+
+    data = load_counts(input_file)
+
+    # Initial data exploration
+    explore_counts(data)
+    print("Initial exploration completed.")
 
     print("Gene Expression QC Analyzer")
 
@@ -20,6 +27,7 @@ def main():
 
     # 2. Filter low-expression genes
     filtered_data = filter_low_expression(data)
+
     print("Filtering completed.")
     print("Filtered matrix shape:", filtered_data.shape)
 
@@ -28,6 +36,7 @@ def main():
 
     # 4. Calculate CPM
     cpm_data = calculate_cpm(filtered_data)
+
     print("CPM normalization completed.")
 
     # 5. Apply log2 transformation
@@ -55,4 +64,17 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+
+    parser = argparse.ArgumentParser(
+        description = "Gene Expression QC Analyzer"
+    )
+
+    parser.add_argument(
+        "--input",
+        required=True,
+        help="Path to the raw gene expression count matrix"
+    )
+
+    args = parser.parse_args()
+
+    main(args.input)

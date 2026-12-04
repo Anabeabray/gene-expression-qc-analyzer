@@ -1,67 +1,78 @@
-import pandas as pd 
-
-# Load gene expression matrix (Carrega a matriz de expressão gênica)
-data = pd.read_csv(
-    "data/GSE175759_raw_counts_GRCh38.p13_NCBI.tsv.gz",
-    sep = "\t",
-    index_col = 0,
-    compression= "gzip"
-)
+import pandas as pd
 
 
-
-#data validation
+# Data validation
 def validate_counts(data):
 
-    #missing values
+    # Empty matrix
+    if data.empty:
+        raise ValueError("The gene expression matrix is empty.")
+
+    # Missing values
     if data.isna().any().any():
-        print("Warning: Missing values detected.")
+        raise ValueError("Missing values detected.")
 
-    #duplicated genes
+    # Duplicated genes
     if data.index.duplicated().any():
-        print("Warning: Duplicated genes detected.")
+        raise ValueError("Duplicated genes detected.")
 
-    #duplicated samples
+    # Duplicated samples
     if data.columns.duplicated().any():
-        print("Warning: Duplicated samples detected.")
+        raise ValueError("Duplicated samples detected.")
 
-    #invalid gene identifiers
+    # Invalid gene identifiers
     if data.index.isna().any():
-        print("Warning: Missing gene identifiers.")
+        raise ValueError("Missing gene identifiers.")
 
     if (data.index.astype(str).str.strip() == "").any():
-        print("Warning: Empty gene identifiers.")
+        raise ValueError("Empty gene identifiers.")
 
-    #negative values
-    if (data < 0).any().any():
-        print("Warning: Negative values detected.")
-
-    #non numeric columns
+    # Non-numeric columns
     if not all(data.dtypes.apply(pd.api.types.is_numeric_dtype)):
-        print("Warning: Non-numeric columns detected.")
+        raise ValueError("Non-numeric columns detected.")
+
+    # Negative values
+    if (data < 0).any().any():
+        raise ValueError("Negative values detected.")
 
     print("Data validation completed.")
 
     return data
 
-#execute data validation
-data = validate_counts(data)
+
+# Load gene expression matrix
+def load_counts(file_path):
+
+    compression = "gzip" if str(file_path).endswith(".gz") else None
+
+    data = pd.read_csv(
+        file_path,
+        sep="\t",
+        index_col=0,
+        compression=compression
+    )
+
+    data = validate_counts(data)
+
+    return data
 
 
+# Initial data exploration
+def explore_counts(data):
 
-# Initial data exploration (Exploração inicial dos dados)
-print("First 5 rows of the gene expression matrix:")
-print(data.head())
+    print("First 5 rows of the gene expression matrix:")
+    print(data.head())
 
-print("\nMatrix dimensions:")
-print(data.shape)
+    print("\nMatrix dimensions:")
+    print(data.shape)
 
-print("\nSample identifiers:")
-print(data.columns)
+    print("\nSample identifiers:")
+    print(data.columns)
 
-print("\nGene identifiers:")
-print(data.index)   
+    print("\nGene identifiers:")
+    print(data.index)
 
-print("\nDescriptive statistics of the gene expression values:")
-print(data.describe())  
+    print("\nDescriptive statistics of gene expression values:")
+    print(data.describe())
+  
 
