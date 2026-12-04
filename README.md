@@ -46,7 +46,7 @@ Make sure the input count matrix is available in the data/ directory before runn
 
 ## Usage
 ### 1. Prepare your input data
-Place your gene expression count matrix in the data/ directory.
+Place your gene expression count matrix in the *data/* directory.
 
 The input matrix should contain:
 - Genes as rows.
@@ -59,14 +59,18 @@ The input matrix should contain:
 ### 2. Run the pipeline
 Execute the main script, providing the path to your input matrix:
 ```bash
-python main.py data/my_gene_counts.csv
+python main.py --input data/my_counts.tsv
 ```
-### 3. Output files
-Processed matrices, filtering summaries, and visualizations are automatically saved in the results/ directory.
+or 
+```bash
+python main.py --input data/my_counts.tsv.gz
+```
+where *my_counts* is the name of your input matrix.
 
-## Autores
+
+### 3. Output files
+Processed matrices, filtering summaries, and visualizations are automatically saved in the *results/* directory.
+
+## Authors
 - Ana Beatriz Brayner 
 - Mari Anne Merlotto
-
-## License
-To be determined 
