@@ -6,7 +6,7 @@ A Python tool for gene expression data preprocessing and quality control
 **Gene Expression QC Analyzer** is a bioinformatics project developed to explore and implement basic preprocessing and quality control (QC) procedures for gene expression data, with a focus on RNA sequencing (RNA-seq) count matrices.
 
 ## Objectives
-The project aims to provide a simple and reproducible workflow for checking data quality, filtering lowly expressed genes, normalizing counts using *Counts Per Million (CPM)*, and visualizing gene expression distributions.
+The project aims to provide a simple and reproducible workflow for checking data quality, filtering lowly expressed genes, normalizing counts using *Counts Per Million (CPM)*, visualizing gene expression distributions and evaluating sample-to-sample expression correlations.
 
 ## Features
 1. Validate RNA-seq count matrices;
@@ -16,7 +16,9 @@ The project aims to provide a simple and reproducible workflow for checking data
 5. Apply log2(CPM + 1) transformation;
 6. Generate a filtering summary;
 7. Visualize filtering results;
-8. Export processed data and figures.
+8. Export processed data and figures;
+9. Calculate Pearson correlation between samples;
+10. Generate sample correlation heatmaps.
 
 ## Technologies
 - Python
@@ -38,7 +40,7 @@ Navigate to the project directory:
 cd gene-expression-qc-analyzer
 ```
 
-Install the dependecies using the *requirements.txt* file, once available:
+Install the dependencies using the *requirements.txt* file:
 ```bash
 pip install -r requirements.txt
 ```
@@ -46,7 +48,7 @@ Make sure the input count matrix is available in the data/ directory before runn
 
 ## Usage
 ### 1. Prepare your input data
-Place your gene expression count matrix in the *data/* directory.
+Provide the path to your gene expression count matrix when running the pipeline. The input file does not need to be stored in the *data/* directory.
 
 The input matrix should contain:
 - Genes as rows.
@@ -54,18 +56,18 @@ The input matrix should contain:
 - Raw gene expression counts as values.
 - Gene identifiers as row identifiers.
 
-*Supported input formats: CSV and TSV.*
+**Supported input formats:** TSV (.tsv or .tsv.gz).
 
 ### 2. Run the pipeline
 Execute the main script, providing the path to your input matrix:
 ```bash
 python main.py --input data/my_counts.tsv
 ```
-or 
+For compressed files:
 ```bash
 python main.py --input data/my_counts.tsv.gz
 ```
-where *my_counts* is the name of your input matrix.
+Replace *my_counts* with the name of your input matrix.
 
 
 ### 3. Output files
