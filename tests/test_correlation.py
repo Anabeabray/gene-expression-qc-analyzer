@@ -1,10 +1,12 @@
-from src.data_loader import data
+from src.data_loader import load_counts
 from src.filtering import filter_low_expression
 from src.normalization import calculate_cpm, log2_transform
 from src.correlation import (
     calculate_sample_correlation,
     plot_correlation_heatmap
 )
+
+data = load_counts("data/GSE175759_raw_counts_GRCh38.p13_NCBI.tsv.gz")
 
 #filter low-expression genes
 filtered_counts = filter_low_expression(data)
